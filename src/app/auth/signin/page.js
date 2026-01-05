@@ -6,7 +6,7 @@ export default function SignIn() {
   const [posts,setPosts] = useState('')
   useEffect(() => {
     async function fetchPosts() {
-      const response = await fetch('http://localhost:3000/api/auth/csrf')
+      const response = await fetch(`//${location.host}/api/auth/csrf`)
       const {csrfToken} = await response.json()
       setPosts(csrfToken)
     }
