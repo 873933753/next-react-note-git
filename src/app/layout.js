@@ -15,6 +15,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} style={{overflowY:'hidden'}}>
       <body>
+        next-postgres
         {/* <SignIn /> */}
          <NextIntlClientProvider messages={messages}>
           <div className="container">
