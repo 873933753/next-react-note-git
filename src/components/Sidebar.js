@@ -1,0 +1,48 @@
+import React, {Suspense} from 'react'
+import Link from 'next/link'
+import SidebarNoteList from './SidebarNoteList'
+// import { getAllNotes } from '@/lib/prisma'
+import EditButton from './EditButton'
+import NoteListSkeleton from './NoteListSkeleton'
+import SidebarSearchField from './SidebarSearchField'
+import SidebarImport from './SidebarImport'
+
+export default async function Sidebar() {
+  // const notes = await getAllNotes()
+  return (
+    <>
+      <section className="col sidebar">
+        <Link href={'/'} className="link--unstyled">
+          <section className="sidebar-header">
+            <img
+              className="logo"
+              src="/logo.svg"
+              width="22px"
+              height="20px"
+              alt=""
+              role="presentation"
+            />
+            <strong>React Notes</strong>
+          </section>
+        </Link>
+        <section className="sidebar-menu" role="menubar">
+            {/* SideSearchField */}
+            <SidebarSearchField />
+            <EditButton noteId={null}>
+              New
+            </EditButton>
+        </section>
+        {/* <nav>
+          <SidebarNoteList notes = {notes} />
+        </nav> */}
+        <nav>
+          {/* 移除数据请求部分，为 SidebarNoteList 添加 Suspense 以及 fallback UI NoteListSkeleton */}
+          <Suspense fallback={<NoteListSkeleton />}>
+            <SidebarNoteList />
+          </Suspense>
+        </nav>
+        <SidebarImport />
+      </section>
+    </>
+  )
+}

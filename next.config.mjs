@@ -1,0 +1,19 @@
+// /** @type {import('next').NextConfig} */
+// import createNextIntlPlugin from 'next-intl/plugin'
+// const withNextIntl = createNextIntlPlugin()
+
+// const nextConfig = {
+//   /* config options here */
+//   reactCompiler: true,
+// }
+
+// export default withNextIntl(nextConfig)
+
+import createNextIntlPlugin from 'next-intl/plugin';
+ 
+const withNextIntl = createNextIntlPlugin();
+ 
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+ 
+export default withNextIntl(nextConfig);
